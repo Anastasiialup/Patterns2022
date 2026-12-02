@@ -1,0 +1,397 @@
+/* =========================================================
+   SWEET TOOTH · Лупашина Анастасія · ІПЗм-26-1
+   Кольори теми — CSS-змінні, які виставляє конкретна фабрика
+   (ThemeFactory.applyPalette). Нижче — значення за замовчуванням.
+   ========================================================= */
+:root {
+    --bg-1: #fff8fb;
+    --bg-2: #fff0f5;
+    --blob-1: #ffe0ec;
+    --blob-2: #f3e8ff;
+    --accent: #f472b6;
+    --accent-deep: #db2777;
+    --accent-soft: #ffecf3;
+    --line: #fbd5e4;
+    --ink: #583649;
+    --ink-strong: #4a2e3f;
+    --muted: #9b7489;
+    --glow: rgb(219 39 119 / 0.14);
+
+    --serif: 'Playfair Display', Georgia, serif;
+    --sans: 'Plus Jakarta Sans', system-ui, sans-serif;
+    --radius: 28px;
+    --ease: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: var(--sans);
+    font-size: 15px;
+    line-height: 1.55;
+    color: var(--ink);
+    background:
+        radial-gradient(circle at 85% 12%, var(--blob-1) 0%, transparent 38%),
+        radial-gradient(circle at 10% 70%, var(--blob-2) 0%, transparent 42%),
+        linear-gradient(135deg, var(--bg-1) 0%, var(--bg-2) 100%);
+    background-attachment: fixed;
+    transition: color .4s ease;
+    overflow-x: hidden;
+}
+
+h1, h2, h3, h4 { margin: 0; color: var(--ink-strong); }
+p { margin: 0; }
+
+::selection { background: var(--line); }
+
+/* ---------- фонові плями ---------- */
+.blob {
+    position: fixed;
+    border-radius: 50%;
+    filter: blur(60px);
+    pointer-events: none;
+    z-index: -1;
+}
+.blob--one { top: 4%; left: 3%; width: 300px; height: 300px; background: color-mix(in srgb, var(--accent) 22%, transparent); }
+.blob--two { bottom: 6%; right: 4%; width: 340px; height: 340px; background: color-mix(in srgb, var(--blob-2) 85%, transparent); }
+
+#app {
+    width: min(1160px, 100% - 32px);
+    margin: 0 auto;
+    padding: 40px 0 120px;
+}
+
+/* ---------- скляна картка ---------- */
+.glass {
+    background: rgb(255 255 255 / 0.78);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid color-mix(in srgb, var(--line) 70%, transparent);
+    border-radius: var(--radius);
+    box-shadow: 0 8px 24px var(--glow);
+}
+.glass--hover { transition: border-color .3s ease; }
+.glass--hover:hover { border-color: var(--accent); }
+
+/* =========================================================
+   ПРОДУКТИ АБСТРАКТНОЇ ФАБРИКИ: кнопки, бейджі, роздільники
+   ========================================================= */
+.btn {
+    font: 600 14px/1 var(--sans);
+    border: 0;
+    cursor: pointer;
+    padding: 12px 20px;
+    color: var(--accent-deep);
+    background: transparent;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    white-space: nowrap;
+    transition: background .2s ease, color .2s ease, border-color .2s ease;
+}
+.btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.btn--chip { padding: 9px 15px; font-size: 13px; font-weight: 500; }
+
+/* 🍓 Полуничний крем — пігулки з градієнтом */
+.btn--strawberry { border-radius: 999px; }
+.btn--strawberry.btn--primary {
+    color: #fff;
+    background: linear-gradient(135deg, #f9a8d4 0%, var(--accent) 45%, var(--accent-deep) 100%);
+    box-shadow: 0 3px 10px rgb(219 39 119 / 0.18);
+}
+.btn--strawberry.btn--primary:hover { background: var(--accent-deep); }
+.btn--strawberry.btn--ghost, .btn--strawberry.btn--chip { background: var(--accent-soft); }
+.btn--strawberry.btn--ghost:hover, .btn--strawberry.btn--chip:hover { background: var(--line); }
+.btn--strawberry.is-active { color: #fff; background: var(--accent); }
+
+/* 🪻 Лавандовий макарон — контурні, з легкою розрядкою */
+.btn--lavender { border-radius: 14px; border: 1.5px solid var(--line); letter-spacing: .02em; }
+.btn--lavender.btn--primary {
+    color: #fff;
+    border-color: transparent;
+    background: linear-gradient(120deg, #c4b5fd 0%, var(--accent) 50%, var(--accent-deep) 100%);
+    box-shadow: 0 3px 10px rgb(139 95 214 / 0.16);
+}
+.btn--lavender.btn--ghost, .btn--lavender.btn--chip { background: rgb(255 255 255 / .6); color: var(--accent-deep); }
+.btn--lavender.btn--ghost:hover, .btn--lavender.btn--chip:hover { border-color: var(--accent); }
+.btn--lavender.is-active { border-color: var(--accent-deep); background: var(--accent-soft); box-shadow: inset 0 0 0 1px var(--accent-deep); }
+
+/* ☁ Ванільний зефір — м'які «подушечки» */
+.btn--vanilla { border-radius: 16px 16px 16px 4px; }
+.btn--vanilla.btn--primary {
+    color: #fff;
+    background: var(--accent);
+    box-shadow: inset 0 -3px 0 var(--accent-deep);
+}
+.btn--vanilla.btn--primary:hover { background: var(--accent-deep); }
+.btn--vanilla.btn--ghost, .btn--vanilla.btn--chip { background: var(--accent-soft); color: var(--ink); box-shadow: inset 0 -2px 0 var(--line); }
+.btn--vanilla.btn--ghost:hover, .btn--vanilla.btn--chip:hover { box-shadow: inset 0 -2px 0 var(--accent); }
+.btn--vanilla.is-active { background: #fff; color: var(--accent-deep); box-shadow: inset 0 0 0 1.5px var(--accent), inset 0 -3px 0 var(--accent); }
+
+.badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    padding: 6px 14px;
+    color: var(--accent-deep);
+    background: var(--accent-soft);
+    border: 1px solid var(--line);
+    width: fit-content;
+}
+.badge--strawberry { border-radius: 999px; }
+.badge--lavender { border-radius: 8px; background: transparent; border-style: dashed; }
+.badge--vanilla { border-radius: 12px 12px 12px 3px; border: 0; background: var(--line); color: var(--ink); }
+
+.divider { display: flex; align-items: center; gap: 14px; color: var(--accent); margin: 22px auto; width: min(320px, 80%); }
+.divider__line { flex: 1; height: 1px; background: linear-gradient(90deg, transparent, var(--accent), transparent); }
+.divider__mark { font-size: 13px; letter-spacing: .25em; white-space: nowrap; }
+.divider--lavender .divider__line { background: none; border-top: 1.5px dotted var(--accent); }
+.divider--vanilla svg { display: block; }
+
+/* =========================================================
+   ШАПКА
+   ========================================================= */
+.hero {
+    text-align: center;
+    padding: 56px 32px 34px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+.hero__title {
+    font: 700 clamp(48px, 8vw, 88px)/1 var(--serif);
+    margin-top: 22px;
+    letter-spacing: -.01em;
+}
+.hero__title em { font-weight: 400; color: var(--accent-deep); }
+.hero__subtitle { margin-top: 14px; color: var(--muted); font-size: 17px; max-width: 520px; }
+.hero__author { display: flex; flex-direction: column; gap: 4px; }
+.hero__name { font: italic 500 22px/1.2 var(--serif); color: var(--ink-strong); }
+.hero__group { font-size: 12px; font-weight: 700; letter-spacing: .2em; color: var(--accent-deep); }
+.hero__themes { margin-top: 28px; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+
+.hint { font-size: 12px; color: var(--muted); letter-spacing: .02em; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; justify-content: inherit; }
+.hero .chips { justify-content: center; }
+
+.legend { margin-top: 26px; padding-top: 20px; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; gap: 6px 20px; justify-content: center; }
+.legend__item { font-size: 13px; color: var(--ink); text-decoration: none; padding: 4px 2px; border-bottom: 1px solid transparent; transition: border-color .2s, color .2s; }
+.legend__item:hover { color: var(--accent-deep); border-color: var(--accent); }
+
+/* =========================================================
+   СЕКЦІЇ
+   ========================================================= */
+.section { margin-top: 84px; scroll-margin-top: 24px; }
+.section__head { text-align: center; max-width: 640px; margin: 0 auto 32px; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.section__title { font: 700 clamp(32px, 4.5vw, 44px)/1.1 var(--serif); }
+.section__lead { color: var(--muted); }
+.pattern-tag {
+    font-size: 12px; font-weight: 600; color: var(--accent-deep);
+    padding: 5px 12px; border-radius: 999px; background: rgb(255 255 255 / .7); border: 1px solid var(--line);
+}
+
+/* ---------- 🧬 вітрина ---------- */
+.section__body--showcase { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 22px; }
+.dessert { padding: 22px 22px 20px; display: flex; flex-direction: column; gap: 8px; }
+.dessert__art {
+    height: 150px; display: grid; place-items: center; margin-bottom: 6px;
+    border-radius: 20px;
+    background: radial-gradient(circle at 50% 60%, color-mix(in srgb, var(--c) 35%, #fff) 0%, transparent 70%);
+}
+.dessert__title { font: 700 22px/1.2 var(--serif); }
+.dessert__note { font-size: 13px; color: var(--muted); flex: 1; }
+.dessert__footer { display: flex; align-items: center; justify-content: space-between; margin-top: 10px; gap: 8px; }
+.price { font: 700 19px/1 var(--serif); color: var(--ink-strong); white-space: nowrap; }
+
+/* макарон */
+.macaron { width: 108px; display: flex; flex-direction: column; align-items: center; filter: drop-shadow(0 5px 6px rgb(0 0 0 / .05)); }
+.macaron__shell {
+    width: 108px; height: 40px; border-radius: 54px 54px 18px 18px;
+    background: radial-gradient(circle at 35% 30%, color-mix(in srgb, var(--c) 55%, #fff) 0%, var(--c) 55%, color-mix(in srgb, var(--c) 85%, #000) 140%);
+    position: relative;
+}
+.macaron__shell::after { /* «спідничка» макарона */
+    content: ''; position: absolute; left: 6px; right: 6px; bottom: -5px; height: 8px; border-radius: 4px;
+    background: repeating-linear-gradient(90deg, var(--c) 0 3px, color-mix(in srgb, var(--c) 70%, #fff) 3px 5px);
+}
+.macaron__shell--bottom { border-radius: 18px 18px 54px 54px; height: 34px; }
+.macaron__shell--bottom::after { top: -5px; bottom: auto; }
+.macaron__filling { width: 96px; height: 16px; background: var(--f); border-radius: 8px; z-index: 1; box-shadow: inset 0 -2px 0 rgb(0 0 0 / .05); }
+
+/* еклер */
+.eclair { width: 160px; position: relative; filter: drop-shadow(0 5px 6px rgb(0 0 0 / .05)); transform: rotate(-8deg); }
+.eclair__body { display: block; height: 44px; border-radius: 26px; background: linear-gradient(180deg, color-mix(in srgb, var(--f) 80%, #fff), var(--f) 60%, color-mix(in srgb, var(--f) 80%, #8a5a3a)); }
+.eclair__glaze {
+    position: absolute; top: -6px; left: 4px; right: 4px; height: 28px; border-radius: 22px 22px 14px 14px;
+    background: var(--c);
+    box-shadow: inset 0 3px 0 rgb(255 255 255 / .35);
+}
+.eclair__glaze::after { /* посипка */
+    content: ''; position: absolute; inset: 6px 18px;
+    background:
+        radial-gradient(circle, #fff 1.5px, transparent 2px) 0 0 / 18px 10px,
+        radial-gradient(circle, color-mix(in srgb, var(--c) 60%, #000) 1.2px, transparent 1.8px) 9px 5px / 18px 10px;
+    opacity: .8;
+}
+
+/* капкейк */
+.cupcake { width: 110px; display: flex; flex-direction: column; align-items: center; filter: drop-shadow(0 5px 6px rgb(0 0 0 / .05)); }
+.cupcake__cherry { width: 18px; height: 18px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #ff9db5, #d6336c); margin-bottom: -6px; z-index: 3; }
+.cupcake__swirl { width: 46px; height: 28px; border-radius: 50% 50% 40% 40%; background: var(--c); margin-bottom: -10px; z-index: 2; box-shadow: inset 0 -4px 0 rgb(0 0 0 / .05); }
+.cupcake__frosting { width: 100px; height: 42px; border-radius: 50px 50px 22px 22px; background: radial-gradient(circle at 35% 25%, #fff 0%, var(--c) 45%); z-index: 1; box-shadow: inset 0 -5px 0 rgb(0 0 0 / .05); }
+.cupcake__wrapper {
+    width: 82px; height: 50px; margin-top: -6px;
+    clip-path: polygon(0 0, 100% 0, 88% 100%, 12% 100%);
+    background: repeating-linear-gradient(90deg, var(--f) 0 9px, color-mix(in srgb, var(--f) 75%, #fff) 9px 13px);
+}
+
+/* ---------- 🧁 конструктор ---------- */
+.section__body--constructor { display: grid; grid-template-columns: 1.15fr 1fr; gap: 24px; align-items: start; }
+.builder { padding: 28px; display: flex; flex-direction: column; gap: 22px; }
+.presets { display: flex; flex-direction: column; gap: 10px; padding-bottom: 20px; border-bottom: 1px dashed var(--line); }
+.step { display: grid; grid-template-columns: 34px 1fr; gap: 14px; }
+.step__number {
+    width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center;
+    font: italic 700 16px/1 var(--serif); color: var(--accent-deep); background: var(--accent-soft); border: 1px solid var(--line);
+}
+.step__body { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.step__body h4 { font: 600 14px/34px var(--sans); }
+.swatch { width: 14px; height: 14px; border-radius: 50%; background: var(--swatch); box-shadow: inset 0 0 0 1px rgb(0 0 0 / .12); }
+.input {
+    font: 400 15px var(--sans); color: var(--ink); width: 100%;
+    padding: 12px 16px; border-radius: 14px; border: 1.5px solid var(--line); background: rgb(255 255 255 / .8);
+    transition: border-color .2s, box-shadow .2s;
+}
+.input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 4px var(--accent-soft); }
+
+.stage { padding: 28px; position: sticky; top: 24px; display: flex; flex-direction: column; align-items: stretch; gap: 20px; }
+.stage > .btn { justify-content: center; padding: 15px; font-size: 15px; }
+
+.cake {
+    height: 300px; display: flex; flex-direction: column; align-items: center; justify-content: flex-end;
+    border-radius: 22px; padding-bottom: 18px;
+    background: radial-gradient(ellipse at 50% 85%, var(--accent-soft) 0%, transparent 65%);
+}
+.cake__decor { display: flex; gap: 4px; font-size: 22px; margin-bottom: -6px; z-index: 5; min-height: 28px; }
+.cake__decor span { display: inline-block; }
+.tier {
+    position: relative; width: var(--w); height: var(--h);
+    border-radius: 12px 12px 6px 6px;
+    background: linear-gradient(90deg, rgb(0 0 0 / .06), transparent 18%, transparent 82%, rgb(0 0 0 / .08)), var(--sponge);
+    animation: stack .55s var(--ease) both; animation-delay: var(--delay);
+    box-shadow: 0 2px 0 rgb(0 0 0 / .04);
+}
+.tier__layer { /* прошарок крему посередині */
+    position: absolute; left: 0; right: 0; top: 56%; height: 7px; background: var(--cream); opacity: .9;
+}
+.tier__drip { /* крем, що стікає зверху */
+    position: absolute; left: -3px; right: -3px; top: -3px; height: 22px; border-radius: 12px 12px 0 0;
+    background: var(--cream);
+    -webkit-mask: radial-gradient(circle at 10px 16px, #000 8px, transparent 8.5px) 0 0 / 22px 26px repeat-x, linear-gradient(#000, #000) 0 0 / 100% 14px no-repeat;
+            mask: radial-gradient(circle at 10px 16px, #000 8px, transparent 8.5px) 0 0 / 22px 26px repeat-x, linear-gradient(#000, #000) 0 0 / 100% 14px no-repeat;
+}
+.tier__text {
+    position: absolute; left: 50%; bottom: 9px; transform: translateX(-50%); max-width: calc(100% - 16px);
+    padding: 3px 12px; border-radius: 999px; background: rgb(255 255 255 / .82);
+    font: italic 600 14px/1.2 var(--serif); color: var(--accent-deep);
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.cake__plate { width: 270px; height: 14px; border-radius: 50%; background: linear-gradient(#fff, #f1e6ea); box-shadow: 0 4px 8px rgb(0 0 0 / .05); margin-top: -2px; }
+
+@keyframes stack { from { opacity: 0; transform: translateY(-40px); } to { opacity: 1; transform: none; } }
+
+.cake-summary { display: grid; grid-template-columns: auto 1fr; gap: 6px 16px; margin: 18px 0 0; font-size: 14px; }
+.cake-summary dt { color: var(--muted); }
+.cake-summary dd { margin: 0; font-weight: 600; color: var(--ink-strong); }
+.cake-price { display: flex; justify-content: space-between; align-items: baseline; margin-top: 16px; padding-top: 16px; border-top: 1px dashed var(--line); }
+.cake-price strong { font: 700 30px/1 var(--serif); color: var(--accent-deep); }
+
+/* ---------- 👑 кошик ---------- */
+.cart { padding: 26px 28px; max-width: 820px; margin: 0 auto; }
+.cart--empty { text-align: center; color: var(--muted); display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 40px; }
+.cart__icon { font-size: 40px; }
+.cart__list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.cart-item {
+    display: grid; grid-template-columns: 44px 1fr auto auto; align-items: center; gap: 14px;
+    padding: 10px 12px; border-radius: 18px;
+    transition: background .2s;
+}
+.cart-item:hover { background: var(--accent-soft); }
+.cart-item__emoji { width: 44px; height: 44px; border-radius: 14px; display: grid; place-items: center; font-size: 22px; background: #fff; border: 1px solid var(--line); }
+.cart-item__info { display: flex; flex-direction: column; min-width: 0; }
+.cart-item__info small { color: var(--muted); font-size: 12.5px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cart-item__actions { display: flex; gap: 6px; }
+.cart-item__actions .btn { padding: 8px 12px; font-size: 12.5px; }
+.cart .divider { margin: 18px auto; }
+.cart__footer { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+.cart__total { display: flex; flex-direction: column; }
+.cart__total span { color: var(--muted); font-size: 13px; }
+.cart__total strong { font: 700 32px/1.1 var(--serif); color: var(--ink-strong); }
+
+/* ---------- 🏭 відгуки ---------- */
+.section__body--reviews { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 22px; }
+.review { margin: 0; padding: 26px; display: flex; flex-direction: column; gap: 14px; }
+.review__stars { color: var(--accent); letter-spacing: .15em; }
+.review__text { margin: 0; font: italic 400 17px/1.5 var(--serif); color: var(--ink-strong); flex: 1; }
+.review__author { display: flex; align-items: center; gap: 12px; }
+.review__author > span:last-child { display: flex; flex-direction: column; }
+.review__author small { color: var(--muted); }
+.avatar { width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center; background: var(--accent-soft); border: 1px solid var(--line); font-size: 20px; }
+
+.footer { margin-top: 80px; text-align: center; color: var(--muted); font-size: 13px; }
+
+/* =========================================================
+   ЖУРНАЛ ПАТЕРНІВ
+   ========================================================= */
+.journal { position: fixed; right: 20px; bottom: 20px; z-index: 50; display: flex; flex-direction: column-reverse; align-items: flex-end; gap: 10px; }
+.journal__toggle {
+    font: 600 13px var(--sans); color: #fff; cursor: pointer; border: 0;
+    padding: 12px 18px; border-radius: 999px;
+    background: linear-gradient(135deg, var(--accent), var(--accent-deep));
+    box-shadow: 0 4px 14px var(--glow);
+}
+.journal__count { display: inline-block; min-width: 24px; padding: 2px 7px; margin-left: 4px; border-radius: 999px; background: rgb(255 255 255 / .28); }
+.journal__panel {
+    width: min(400px, calc(100vw - 40px)); max-height: min(460px, 60vh); display: flex; flex-direction: column;
+    background: rgb(255 255 255 / .92); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+    border: 1px solid var(--line); border-radius: 22px; box-shadow: 0 8px 24px var(--glow);
+    overflow: hidden;
+}
+.journal__stats { display: flex; justify-content: space-around; padding: 12px; border-bottom: 1px solid var(--line); background: var(--accent-soft); font-size: 14px; }
+.journal__stat b { color: var(--accent-deep); }
+.journal__list { list-style: none; margin: 0; padding: 8px; overflow-y: auto; display: flex; flex-direction: column; gap: 4px; }
+.journal__list li { display: grid; grid-template-columns: 1fr auto; gap: 2px 10px; padding: 8px 10px; border-radius: 12px; font-size: 12.5px; }
+.journal__list li:first-child { background: var(--accent-soft); }
+.journal__tag { font-weight: 700; color: var(--accent-deep); font-size: 11.5px; }
+.journal__msg { grid-column: 1 / -1; color: var(--ink); font-size: 12px; word-break: break-word; }
+.journal__list time { color: var(--muted); font-size: 11px; grid-row: 1; grid-column: 2; }
+
+/* ---------- toast ---------- */
+.toasts { position: fixed; top: 20px; left: 50%; transform: translateX(-50%); z-index: 60; display: flex; flex-direction: column; gap: 8px; align-items: center; pointer-events: none; }
+.toast {
+    padding: 12px 20px; border-radius: 999px; font-size: 14px; font-weight: 500; color: var(--ink-strong);
+    background: #fff; border: 1px solid var(--line); box-shadow: 0 4px 14px var(--glow);
+    transition: opacity .4s, transform .4s;
+}
+.toast.is-leaving { opacity: 0; transform: translateY(-10px); }
+
+
+/* ---------- адаптивність ---------- */
+@media (max-width: 860px) {
+    .section__body--constructor { grid-template-columns: 1fr; }
+    .stage { position: static; }
+    .cart-item { grid-template-columns: 40px 1fr auto; }
+    .cart-item__actions { grid-column: 2 / -1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}
